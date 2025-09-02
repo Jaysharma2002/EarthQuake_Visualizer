@@ -6,6 +6,7 @@ import Header from './Components/Header'
 function App() {
 
   const [showSidePanel,setShowSidePanel]=useState(false)
+  const [searchTerm, setSearchTerm] = useState("");
   const [filters,setFilters]=useState({
     low: true,
     moderate: true,
@@ -14,11 +15,11 @@ function App() {
   return (
     <>
       <div className='headercontainer'> 
-        <Header setShowSidePanel={setShowSidePanel} showSidePanel={showSidePanel}/>
+        <Header setShowSidePanel={setShowSidePanel} showSidePanel={showSidePanel} setSearchTerm={setSearchTerm} searchTerm={searchTerm}/>
       </div>
       <div className='Content-Container'>
         <div className="map-container">
-          <EarthquakeMap filters={filters }/>
+          <EarthquakeMap filters={filters} searchTerm={searchTerm}/>
         </div>
         {showSidePanel?
           <div className='sidepanel-container'>

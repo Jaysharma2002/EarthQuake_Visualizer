@@ -30,14 +30,18 @@ const magLevelClass = (mag) => {
 };
 
 
-const EarthquakeMap = ({filters}) => {
+const EarthquakeMap = ({ filters, searchTerm }) => {
   const [quakes, setQuakes] = useState([]);
+  const [filteredQuakes, setFilteredQuakes] = useState([]);
   const [minZoom, setMinZoom] = useState(getZoomByWidth(window.innerWidth));
 
   useEffect(() => {
     fetch("https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson")
       .then((res) => res.json())
-      .then((data) => setQuakes(data.features || []))
+      .then((data) => {
+        setQuakes(data.features || []);
+        setFilteredQuakes(data.features || []);
+      })
       .catch((err) => console.error("Error fetching data:", err));
   }, []);
 
@@ -49,33 +53,42 @@ const EarthquakeMap = ({filters}) => {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  const filteredQuakes = quakes.filter((eq) => {
-    const mag = eq.properties.mag;
-    if (mag < 4.0 && filters.low) return true;
-    if (mag >= 4.0 && mag < 5.0 && filters.moderate) return true;
-    if (mag >= 5.0 && filters.strong) return true;
-    return false;
-  });
+  useEffect(() => {
+    let updated = quakes.filter((eq) => {
+      const mag = eq.properties.mag;
+      if (mag < 4.0 && filters.low) return true;
+      if (mag >= 4.0 && mag < 5.0 && filters.moderate) return true;
+      if (mag >= 5.0 && filters.strong) return true;
+      return false;
+    });
+
+    if (searchTerm.trim() !== "") {
+      updated = updated.filter((eq) =>
+        eq.properties.place.toLowerCase().includes(searchTerm.toLowerCase())
+      );
+    }
+
+    setFilteredQuakes(updated);
+  }, [filters, searchTerm, quakes]);
 
   function getZoomByWidth(width) {
-  // Find the nearest match from the mapping
-  const match = widthToZoom.find(item => width <= item.width);
-  return match ? match.zoom : defaultZoom;
-}
+    const match = widthToZoom.find((item) => width <= item.width);
+    return match ? match.zoom : defaultZoom;
+  }
 
   return (
     <MapContainer
       center={[20, 0]}
-      zoom={minZoom-0.5}                     
-      minZoom={minZoom}                   
+      zoom={minZoom - 0.5}
+      minZoom={minZoom}
       maxBounds={WORLD_BOUNDS}
       worldCopyJump={false}
       className="leaflet-container"
     >
       <TileLayer
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a>'    
-        bounds={WORLD_BOUNDS} 
+        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a>'
+        bounds={WORLD_BOUNDS}
       />
 
       {filteredQuakes.map((quake) => {
@@ -92,7 +105,7 @@ const EarthquakeMap = ({filters}) => {
               color: "#000",
               weight: 1,
               opacity: 1,
-              fillOpacity: 0.7
+              fillOpacity: 0.7,
             }}
           >
             <Popup>
@@ -101,7 +114,6 @@ const EarthquakeMap = ({filters}) => {
                   <div className={`qp-badge ${magLevelClass(mag)}`}>
                     <span className="qp-mag">{mag?.toFixed(1)}</span>
                   </div>
-
                   <div className="qp-title">{quake.properties.title}</div>
                 </div>
 
@@ -110,7 +122,6 @@ const EarthquakeMap = ({filters}) => {
                     <span className="qp-label">Location</span>
                     <span className="qp-value">{place}</span>
                   </div>
-
                   <div className="qp-row">
                     <span className="qp-label">Depth</span>
                     <span className="qp-value">{depth} km</span>
@@ -118,7 +129,9 @@ const EarthquakeMap = ({filters}) => {
                 </div>
 
                 <div className="qp-footer">
-                  <a className="qp-link" href={url} target="_blank" rel="noreferrer">More info</a>
+                  <a className="qp-link" href={url} target="_blank" rel="noreferrer">
+                    More info
+                  </a>
                   <span className="qp-time">{new Date(time).toLocaleString()}</span>
                 </div>
               </div>
