@@ -53,7 +53,7 @@ const EarthquakeMap = ({filters}) => {
     const mag = eq.properties.mag;
     if (mag < 4.0 && filters.low) return true;
     if (mag >= 4.0 && mag < 5.0 && filters.moderate) return true;
-    if (mag >= 6.0 && filters.strong) return true;
+    if (mag >= 5.0 && filters.strong) return true;
     return false;
   });
 
