@@ -1,0 +1,74 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* App container */
+body, html, #root {
+  height: 100%;
+  width: 100%;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f9f9f9;
+}
+
+.Content-Container {
+  display: flex;
+  width: 100vw;         
+  height: calc(100vh - 60px); 
+  overflow: hidden;
+}
+
+.map-container {
+  flex: 1 1 auto;
+  min-width: 0;                 
+  min-height: 0;                 
+  position: relative;
+  background: white;
+  overflow: hidden;
+}
+
+.leaflet-container {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.sidepanel-container {
+  width: 300px;
+  background-color: #ffffff;
+  border-left: 1px solid #ddd;
+  box-shadow: -4px 0 8px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  overflow-y: auto;
+  animation: slideIn 0.3s ease forwards;
+  z-index: 1100;
+  color: black;
+  width: 300px;
+  height: 100%;
+  background: #ffffff;
+  box-shadow: -3px 0px 8px rgba(0,0,0,0.2);
+  transition: right 0.3s ease;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Slide-in animation */
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .sidepanel-container {
+    width: 80%;
+  }
+}

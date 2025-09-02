@@ -1,0 +1,127 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #1e1e2f; /* dark navy tone (from mockup) */
+  color: #fff;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  padding:10px 30px;
+}
+
+.headerstart{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap:20px;
+}
+
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  font-family: 'Poppins';
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+}
+
+.headerstart input{
+    color:white;
+    font-family: 'Poppins';
+    font-size: 15px;
+    padding:5px 15px;
+}
+
+.filter-btn {
+  background: #3a3a5c; /* matches sidepanel accent */
+  border: none;
+  color: #fff;
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-family: 'Poppins';
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.filter-btn:hover {
+  background: #505080; /* lighter hover effect */
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+/* Responsive Header */
+@media (max-width: 1024px) {
+  .header {
+    padding: 8px 20px;
+  }
+
+  .logo {
+    font-size: 18px;
+  }
+
+  .headerstart input {
+    font-size: 14px;
+    padding: 5px 10px;
+    max-width: 180px;
+  }
+
+  .filter-btn {
+    font-size: 14px;
+    padding: 5px 8px;
+  }
+}
+
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .headerstart {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .headerstart input {
+    width: 60%;
+    font-size: 13px;
+  }
+
+  .filter-btn {
+    padding: 5px 12px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 500px) {
+  .logo {
+    font-size: 16px;
+  }
+
+  .headerstart input {
+    width: 100%;
+    font-size: 12px;
+    padding: 4px 8px;
+  }
+
+  .filter-btn {
+    width: 100%;
+    text-align: center;
+    padding: 6px;
+    font-size: 12px;
+  }
+
+  .headerstart {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+}

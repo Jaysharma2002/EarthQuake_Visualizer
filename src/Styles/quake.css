@@ -1,0 +1,74 @@
+/* popup wrapper override (we control the inner layout) */
+.leaflet-popup-content-wrapper {
+  background: rgba(30, 30, 47, 0.96);
+  color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(2, 6, 23, 0.6);
+  padding: 0;             /* inner .quake-popup controls spacing */
+  border: 1px solid rgba(255,255,255,0.06);
+  max-width: 360px;
+  font-family: "Inter", "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+}
+
+/* keep popup tip same background */
+.leaflet-popup-tip {
+  background: rgba(30, 30, 47, 0.96);
+}
+
+/* inner card */
+.quake-popup {
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* header row */
+.qp-header {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+/* badge */
+.qp-badge {
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+  flex-shrink: 0;
+}
+.qp-badge.low { background: linear-gradient(180deg,#3b82f6,#2563eb); }
+.qp-badge.moderate { background: linear-gradient(180deg,#f59e0b,#d97706); }
+.qp-badge.high { background: linear-gradient(180deg,#ef4444,#dc2626); }
+
+.qp-mag { font-weight:700; font-size:15px; }
+
+/* title */
+.qp-title { font-size:13px; font-weight:600; line-height:1.15; }
+
+/* body rows */
+.qp-body { display:flex; flex-direction:column; gap:6px; font-size:13px; color:rgba(255,255,255,0.92); }
+.qp-row { display:flex; justify-content:space-between; gap:10px; }
+.qp-label { color: rgba(255,255,255,0.6); font-size:12px; }
+.qp-value { font-weight:600; text-align:right; max-width:160px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+
+/* footer */
+.qp-footer { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:4px; }
+.qp-link { text-decoration:none; color:#fff; background: rgba(255,255,255,0.06); padding:6px 10px; border-radius:8px; font-size:13px; }
+.qp-link:hover { background: rgba(255,255,255,0.12); transform: translateY(-1px); }
+
+.qp-time { font-size:11px; color: rgba(255,255,255,0.55); }
+
+/* If you want the triangle to be visually smaller when popup is on the side, ensure its container isn't overlapping: */
+.leaflet-popup-tip-container { pointer-events: none; }
+
+/* small screens */
+@media (max-width: 420px) {
+  .leaflet-popup-content-wrapper { max-width: 280px; }
+  .qp-badge { min-width:40px; min-height:40px; }
+  .qp-mag { font-size:14px; }
+}
